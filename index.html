@@ -7,6 +7,10 @@
 <title>study.</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="study.">
 <style>
 :root{--pink:#f50078;--pink2:#ff2b91;--bg:#101014;--panel:#1b1b22;--panel2:#24242d;--text:#f7f5f7;--muted:#aaa5ae;--line:#34323b;--shadow:0 18px 50px #0005}
 [data-theme="light"]{--bg:#fff;--panel:#fff;--panel2:#fff2f8;--text:#19151a;--muted:#77717a;--line:#f1d5e3;--shadow:0 14px 40px #d91c7020}
@@ -184,5 +188,8 @@ function toggleTimer(){
 function changeGoal(){let n=prompt('Wie viele Minuten möchtest du täglich lernen?',String(studyGoal));if(n===null)return;n=Number(n);if(!Number.isFinite(n)||n<1||n>1440){toast('Bitte gib ein Tagesziel zwischen 1 und 1440 Minuten ein.');return}studyGoal=Math.round(n);localStorage.setItem('study_daily_goal',studyGoal);drawTime()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timerStartedAt){let elapsed=Math.max(0,Math.floor((Date.now()-timerStartedAt)/1000));let k=dayKey();studyLog[k]=secondsFor(k)+elapsed;saveTime();timerStartedAt=Date.now()}});
 renderAll();drawTime();
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 </script>
 </body></html>

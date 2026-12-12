@@ -2,8 +2,13 @@
   "name": "study.",
   "short_name": "study.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#101014",
   "theme_color": "#f50078",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"},
+    {"src":"icon-180.png","sizes":"180x180","type":"image/png","purpose":"any"}
+  ]
 }
